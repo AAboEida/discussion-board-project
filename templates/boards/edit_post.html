@@ -1,0 +1,13 @@
+{% extends 'base.html'%}
+{% block title %}Edit Post{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Edit Post</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% include 'boards/form.html'%}
+        <button type="submit" class="btn btn-primary btn-lg">Update Post</button>
+    </form>
+</div>
+{% endblock %}

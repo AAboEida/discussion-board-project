@@ -1,0 +1,22 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block title %}New Post{% endblock %}
+{% block content%}
+<form method = "post" novalidate> {% csrf_token %}
+{% include 'boards/form.html' %} 
+<button type="submit" class="btn btn-primary mb-5 ">Create Post</button>
+{% for post in topic.posts.all %}
+<div class = "card mb-3 border light bg-light ">
+    <div class = "card-header">
+        <img class = 'img-fluid' src = "{% static 'img/user.png' %}"  width="30" alt = "User Avatar">
+        {{ post.created_by }} posted at {{ post.created_at }}
+        {% if post.created_by == user %}
+        <a href = "{% url 'edit_post' topic.board.id topic.id post.id %}"><button class = "btn btn-sm btn-outline-primary"> Edit </button></a>
+        {% endif %}
+    </div>
+    <div class = "card-body">
+        <p class = "card-text">{{ post.message }}</p>
+    </div>
+</div>
+{% endfor %}
+{% endblock%}

@@ -1,0 +1,43 @@
+{% extends 'base.html'%}
+{% block title %}Home{% endblock %}
+{% block content%}
+
+
+<table class = "table table-bordered table-hover table-sm table-responsive mb-4  ">  
+
+    <thead class = "thead-dark">
+    <tr>
+        <th>Board</th>
+        <th>Posts</th>
+        <th>Topic</th>
+        <th>Last Post</th>
+    </tr>
+    </thead>
+    <tbody>
+        {% for board in boards %}
+    <tr>
+        <td><a href = "{%url 'board_topics' board.id %}" style="text-decoration: none;">{{ board.name }}</a>
+            <small class="text-muted d-block">{{ board.description }}</small>
+        </td>
+        <td>{{board.get_posts_count}}</td>
+        <td>{{board.topics.count}}</td>
+        <td>{% with post=board.get_last_post %}
+            {% if post %}
+                <small class="text-muted">
+                    by {{ post.created_by }} at {{ post.created_at }}
+                </small>
+            {% else %}
+                <small class="text-muted">No posts yet</small>
+            {% endif %}
+        {% endwith %}
+        </td>
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+    
+</table> 
+   
+{% endblock%}

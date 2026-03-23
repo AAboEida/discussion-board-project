@@ -1,0 +1,43 @@
+{% extends 'base.html'%}
+{% block title %}{{ board.name }}{% endblock %}
+{% block content%}
+<div class = "breadcrumb mb-3 p-2 bg-light border "> <a href = "{% url 'home' %}" class="text-decoration-none"> boards</a> / {{ board.name }} </div>
+<p>{{ board.description }}</p>
+<div class = "d-flex justify-content-end">
+    <a href = "{% url 'new_topic' board.id %}" class="btn btn-primary mb-3">New Topic</a>
+</div>
+<table class = "table table-bordered table-hover table-sm table-responsive mb-4  ">
+    <thead class = "thead-dark">
+        <th>Topic</th>
+        <th>Posts</th>
+        <th>Views</th>
+        <th>Updated At</th>
+    </thead>    
+    {% for topic in topics %}
+    <tr>
+        <td><a href = "{% url 'topic_posts' board.id topic.id %}" style="text-decoration: none;">{{ topic.subject }}</a></td>
+        <td>{{ topic.topic_posts_count }}</td>
+        <td>{{ topic.views }}</td>
+        <td>{{ topic.posts.last.created_at|date:"M d, Y h:i A" }}</td>
+    </tr>
+    {%empty%}
+    <tr>
+        <td colspan="4" class="text-center">No topics found.</td>
+    </tr>
+    {% endfor %}
+</table>    
+
+<div class = 'pagination d-flex justify-content-center mt-3'>
+    {% if is_paginated%}
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-outline-primary me-2">Previous</a>
+        {% endif %} 
+        <span class="btn btn-outline-secondary disabled">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="btn btn-outline-primary ms-2">Next</a>
+        {% endif %}
+    {% endif %}        
+
+</div>    
+
+{% endblock%}

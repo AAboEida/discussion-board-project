@@ -1,0 +1,25 @@
+{% extends 'base.html'%}
+{% load static %}
+{% block title %}{{ topic.subject }}{% endblock %}
+{% block content%}
+<div class = "breadcrumb mb-3 p-2 bg-light border "> <a href = "{% url 'home' %}" class="text-decoration-none"> boards</a> / <a href = "{% url 'board_topics' topic.board.id %}" class="text-decoration-none">{{ topic.board.name }}</a > / {{ topic.subject }}</div>
+<p>{{ topic.board.description }}</p>
+<div class = "d-flex justify-content-end">
+    <a href = "{% url 'reply_topic' topic.board.id topic.id %}" class="btn btn-primary mb-3">Reply</a>
+</div>
+<br>
+{% for post in topic.posts.all %}
+<div class = "card mb-3 border light bg-light ">
+    <div class = "card-header">
+        <img class = 'img-fluid' src = "{% static 'img/user.png' %}"  width="30" alt = "User Avatar">
+        {{ post.created_by }} posted at {{ post.created_at }}
+        {% if post.created_by == user %}
+        <a href = "{% url 'edit_post' topic.board.id topic.id post.id %}"><button class = "btn btn-sm btn-outline-primary"> Edit </button></a>
+        {% endif %}
+    </div>
+    <div class = "card-body " >
+        <p class = "card-text ">{{ post.message }}</p>
+    </div>
+</div>
+{% endfor %}
+{% endblock%}
